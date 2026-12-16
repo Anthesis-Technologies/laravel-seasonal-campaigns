@@ -1,0 +1,35 @@
+{
+    "name": "anthesis/laravel-seasonal-campaigns",
+    "description": "Reusable Laravel package for admin-managed seasonal & festive animations, scheduled promo modals, and campaign tracking without code edits.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "seasonal",
+        "christmas",
+        "campaigns",
+        "promotions",
+        "animations"
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/database": "^10.0|^11.0|^12.0",
+        "illuminate/http": "^10.0|^11.0|^12.0",
+        "illuminate/support": "^10.0|^11.0|^12.0",
+        "illuminate/view": "^10.0|^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Anthesis\\SeasonalCampaigns\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Anthesis\\SeasonalCampaigns\\SeasonalCampaignsServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
