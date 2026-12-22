@@ -1,6 +1,7 @@
 # Laravel Seasonal Campaigns
 
-[![Latest Release](https://img.shields.io/github/v/release/Anthesis-Technologies/laravel-seasonal-campaigns?style=flat-square)](https://github.com/Anthesis-Technologies/laravel-seasonal-campaigns/releases)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/anthesis/laravel-seasonal-campaigns.svg?style=flat-square)](https://packagist.org/packages/anthesis/laravel-seasonal-campaigns)
+[![Total Downloads](https://img.shields.io/packagist/dt/anthesis/laravel-seasonal-campaigns.svg?style=flat-square)](https://packagist.org/packages/anthesis/laravel-seasonal-campaigns)
 [![PHP Version](https://img.shields.io/badge/PHP-%5E8.2-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-10%20%7C%2011%20%7C%2012-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
@@ -37,9 +38,15 @@ A reusable, Composer-installable Laravel package to manage **animated seasonal t
 
 ## Installation
 
-### Option 1: Install Directly from GitHub (Recommended)
+### Option 1: From Packagist (Recommended)
 
-Add the repository to your Laravel project's `composer.json`:
+```bash
+composer require anthesis/laravel-seasonal-campaigns
+```
+
+### Option 2: Directly from GitHub (VCS Repository)
+
+If you prefer installing directly from GitHub, add the repository to your `composer.json`:
 
 ```json
 "repositories": [
@@ -50,16 +57,10 @@ Add the repository to your Laravel project's `composer.json`:
 ]
 ```
 
-Then install via Composer:
+Then run:
 
 ```bash
 composer require anthesis/laravel-seasonal-campaigns:^1.0
-```
-
-### Option 2: From Packagist *(if published)*
-
-```bash
-composer require anthesis/laravel-seasonal-campaigns
 ```
 
 ---
