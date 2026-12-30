@@ -2,8 +2,11 @@
 
 namespace Anthesis\SeasonalCampaigns;
 
+use Anthesis\SeasonalCampaigns\Console\InstallCommand;
+use Anthesis\SeasonalCampaigns\Http\Middleware\InjectSeasonalCampaign;
 use Anthesis\SeasonalCampaigns\Services\CampaignResolver;
 use Anthesis\SeasonalCampaigns\View\Components\SeasonalCampaignWidget;
+use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
@@ -26,8 +29,17 @@ class SeasonalCampaignsServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__ . '/../resources/views', 'seasonal-campaigns');
 
         $this->registerRoutes();
+        $this->registerMiddleware();
         $this->registerBladeIntegration();
         $this->registerPublishing();
+    }
+
+    protected function registerMiddleware(): void
+    {
+        $this->app->booted(function (): void {
+            $this->app->make(Router::class)
+                ->pushMiddlewareToGroup('web', InjectSeasonalCampaign::class);
+        });
     }
 
     protected function registerRoutes(): void
@@ -69,5 +81,9 @@ class SeasonalCampaignsServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__ . '/../resources/views' => resource_path('views/vendor/seasonal-campaigns'),
         ], 'seasonal-campaigns-views');
+
+        $this->commands([
+            InstallCommand::class,
+        ]);
     }
 }

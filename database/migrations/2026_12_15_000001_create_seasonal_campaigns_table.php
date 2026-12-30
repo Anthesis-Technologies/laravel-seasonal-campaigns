@@ -32,7 +32,7 @@ return new class extends Migration
             $table->boolean('enable_header_decor')->default(true);
             $table->boolean('enable_corner_lights')->default(true);
             $table->boolean('enable_flyover')->default(true);
-            $table->boolean('enable_modal')->default(true);
+            $table->boolean('enable_modal')->default(false);
 
             // Host theme selector overrides
             $table->string('header_selector')->nullable();

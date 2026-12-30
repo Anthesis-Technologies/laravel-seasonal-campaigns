@@ -6,6 +6,7 @@ use Anthesis\SeasonalCampaigns\Models\SeasonalCampaign;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -98,6 +99,11 @@ class CampaignResolver
         $user = $request->user();
         if (! $user) {
             return false;
+        }
+
+        $gate = config('seasonal-campaigns.preview_gate');
+        if (is_string($gate) && $gate !== '') {
+            return Gate::forUser($user)->allows($gate);
         }
 
         if (method_exists($user, 'isAdmin')) {

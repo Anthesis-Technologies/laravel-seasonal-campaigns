@@ -27,7 +27,7 @@ class ChristmasCampaignSeeder extends Seeder
                 'enable_header_decor' => true,
                 'enable_corner_lights' => true,
                 'enable_flyover' => true,
-                'enable_modal' => true,
+                'enable_modal' => false,
                 'header_selector' => '#header',
                 'logo_selector' => '#header .logo-header a',
                 'primary_color' => '#9e2a2b',

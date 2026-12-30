@@ -113,8 +113,8 @@
                             <input type="text" name="coupon_code" class="form-control" value="{{ old('coupon_code', $campaign->coupon_code) }}" placeholder="e.g. XMAS10 (optional)">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Modal Main Heading <span class="text-danger">*</span></label>
-                            <input type="text" name="title" id="sc-title" class="form-control" value="{{ old('title', $campaign->title) }}" required>
+                            <label class="form-label">Modal Main Heading</label>
+                            <input type="text" name="title" id="sc-title" class="form-control" value="{{ old('title', $campaign->title) }}" placeholder="Defaults to campaign name if modal is off">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Modal Subtitle</label>
@@ -235,12 +235,13 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Display Frequency</label>
+                        <label class="form-label">Coupon / Offer Modal Frequency</label>
                         <select name="frequency" class="form-select">
                             <option value="once_per_session" {{ old('frequency', $campaign->frequency) === 'once_per_session' ? 'selected' : '' }}>Once per browser session (Recommended)</option>
                             <option value="once_per_day" {{ old('frequency', $campaign->frequency) === 'once_per_day' ? 'selected' : '' }}>Once every 24 hours</option>
                             <option value="always" {{ old('frequency', $campaign->frequency) === 'always' ? 'selected' : '' }}>Every page load</option>
                         </select>
+                        <small class="text-muted">Applies only when the Coupon / Offer Popup Modal is enabled.</small>
                     </div>
 
                     <div class="mb-0">
@@ -298,11 +299,12 @@
                     </div>
                     <div class="form-check mb-2">
                         <input class="form-check-input" type="checkbox" name="enable_flyover" value="1" id="sc-flyover" {{ old('enable_flyover', $campaign->enable_flyover ?? true) ? 'checked' : '' }}>
-                        <label class="form-check-label" for="sc-flyover">Enable Flyover & Gift Drop</label>
+                        <label class="form-check-label" for="sc-flyover">Enable Flyover &amp; Gift Toss Animation</label>
                     </div>
                     <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" name="enable_modal" value="1" id="sc-modal" {{ old('enable_modal', $campaign->enable_modal ?? true) ? 'checked' : '' }}>
-                        <label class="form-check-label" for="sc-modal">Enable Offer Popup Modal</label>
+                        <input class="form-check-input" type="checkbox" name="enable_modal" value="1" id="sc-modal" {{ old('enable_modal', $campaign->exists ? $campaign->enable_modal : false) ? 'checked' : '' }}>
+                        <label class="form-check-label" for="sc-modal">Enable Coupons / Offer Popup Modal</label>
+                        <div class="form-text font-size-11">Off by default. Turning coupons/modal on or off does not affect animations.</div>
                     </div>
 
                     <div class="mb-2">

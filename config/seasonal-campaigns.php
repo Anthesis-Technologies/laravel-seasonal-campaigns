@@ -17,11 +17,13 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Public Tracking Route
+    | Public Tracking Route & Auto-Injection
     |--------------------------------------------------------------------------
     */
     'public_prefix' => 'seasonal-campaigns',
     'public_middleware' => ['web'],
+    'auto_inject' => true,
+    'preview_gate' => null,
 
     /*
     |--------------------------------------------------------------------------
@@ -70,8 +72,8 @@ return [
             'title' => 'Romantic Gift Offers',
             'subtitle' => 'Celebrate Love with Exclusive Member Perks',
             'flyover_asset' => null,
-            'gift_asset' => 'vendor/seasonal-campaigns/images/xmas-gift-box.png',
-            'tossed_asset' => 'vendor/seasonal-campaigns/images/xmas-bouquet.png',
+            'gift_asset' => 'vendor/seasonal-campaigns/images/valentines-heart.svg',
+            'tossed_asset' => 'vendor/seasonal-campaigns/images/valentines-heart.svg',
         ],
         'mothers_day' => [
             'label' => "Mother's Day",
@@ -83,8 +85,8 @@ return [
             'title' => "Mother's Day Perks",
             'subtitle' => 'Special Floral Rewards Just for You',
             'flyover_asset' => null,
-            'gift_asset' => 'vendor/seasonal-campaigns/images/xmas-gift-box.png',
-            'tossed_asset' => 'vendor/seasonal-campaigns/images/xmas-bouquet.png',
+            'gift_asset' => 'vendor/seasonal-campaigns/images/mothers-day-bouquet.svg',
+            'tossed_asset' => 'vendor/seasonal-campaigns/images/mothers-day-bouquet.svg',
         ],
         'easter' => [
             'label' => 'Easter & Spring',
@@ -96,8 +98,8 @@ return [
             'title' => 'Easter Gift Savings',
             'subtitle' => 'Fresh Seasonal Blooms & Member Rewards',
             'flyover_asset' => null,
-            'gift_asset' => 'vendor/seasonal-campaigns/images/xmas-gift-box.png',
-            'tossed_asset' => 'vendor/seasonal-campaigns/images/xmas-bouquet.png',
+            'gift_asset' => 'vendor/seasonal-campaigns/images/easter-egg.svg',
+            'tossed_asset' => 'vendor/seasonal-campaigns/images/easter-egg.svg',
         ],
         'new_year' => [
             'label' => 'New Year Celebration',
@@ -109,8 +111,8 @@ return [
             'title' => 'New Year Special Offers',
             'subtitle' => 'Start the Year with Exclusive Member Savings',
             'flyover_asset' => null,
-            'gift_asset' => 'vendor/seasonal-campaigns/images/xmas-gift-box.png',
-            'tossed_asset' => 'vendor/seasonal-campaigns/images/xmas-bouquet.png',
+            'gift_asset' => 'vendor/seasonal-campaigns/images/new-year-firework.svg',
+            'tossed_asset' => 'vendor/seasonal-campaigns/images/new-year-firework.svg',
         ],
         'custom' => [
             'label' => 'Custom Campaign',

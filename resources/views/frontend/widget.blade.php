@@ -94,6 +94,8 @@
         z-index: 9996;
         display: none;
         will-change: transform;
+        backface-visibility: visible;
+        -webkit-backface-visibility: visible;
         filter: drop-shadow(0 16px 32px rgba(15, 23, 42, 0.35));
     }
     @media (max-width: 768px) { #sc-flyover-el { width: 360px; } }
@@ -180,7 +182,7 @@
         max-width: 470px;
         margin: 0 auto;
         background: linear-gradient(155deg, #ffffff 0%, #fff8f5 55%, #f3f9f4 100%);
-        border: 2px solid color-mix(in srgb, var(--sc-primary) 24%, transparent);
+        border: 2px solid rgba(158, 42, 43, 0.22);
         border-radius: 26px;
         padding: 24px 26px 22px;
         text-align: center;
@@ -189,6 +191,26 @@
         opacity: 0;
         overflow: hidden;
         transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+    .sc-offer-card::before {
+        content: '';
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 160px;
+        height: 160px;
+        background: radial-gradient(circle, rgba(158, 42, 43, 0.14) 0%, transparent 70%);
+        pointer-events: none;
+    }
+    .sc-offer-card::after {
+        content: '';
+        position: absolute;
+        bottom: -60px;
+        left: -60px;
+        width: 160px;
+        height: 160px;
+        background: radial-gradient(circle, rgba(45, 95, 63, 0.14) 0%, transparent 70%);
+        pointer-events: none;
     }
     #sc-offer-overlay.card-open .sc-offer-card {
         transform: scale(1) translateY(0);
@@ -431,7 +453,8 @@
         } catch (e) {}
     }
 
-    function shouldPlayPopupSequence() {
+    function shouldShowOfferModal() {
+        if (!cfg.effects.modal || !overlay) return false;
         if (cfg.is_preview || cfg.frequency === 'always') return true;
         var key = 'sc_seen_' + cfg.id;
         try {
@@ -455,28 +478,36 @@
         if (cfg.effects.header_decor) {
             var logoLink = document.querySelector(cfg.selectors.logo);
             if (logoLink && !logoLink.querySelector('.sc-logo-badge')) {
-                var pos = window.getComputedStyle(logoLink).position;
-                if (pos === 'static') logoLink.style.position = 'relative';
+                var logoStyle = window.getComputedStyle(logoLink);
+                if (logoStyle.position === 'static') logoLink.style.position = 'relative';
+                if (logoStyle.display === 'inline') logoLink.style.display = 'inline-block';
                 var badge = document.createElement('div');
                 badge.className = 'sc-logo-badge';
                 badge.setAttribute('aria-hidden', 'true');
-                badge.innerHTML = cfg.preset === 'christmas'
-                    ? '<svg viewBox="0 0 64 52" fill="none"><path d="M12 36 C16 14, 34 4, 52 16 C45 20, 46 32, 48 36 Z" fill="#c82333" stroke="#9e2a2b" stroke-width="1.5"/><circle cx="53" cy="17" r="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="7" y="33" width="45" height="11" rx="5.5" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/></svg>'
-                    : '<svg viewBox="0 0 40 40" fill="none"><path d="M20 35 C20 35 5 24 5 13.5 C5 8.5 9 5 13.5 5 C16.5 5 19 6.8 20 9.2 C21 6.8 23.5 5 26.5 5 C31 5 35 8.5 35 13.5 C35 24 20 35 20 35 Z" fill="' + cfg.colors.primary + '"/></svg>';
+                if (cfg.preset === 'christmas') {
+                    badge.innerHTML = '<svg viewBox="0 0 64 52" fill="none"><path d="M12 36 C16 14, 34 4, 52 16 C45 20, 46 32, 48 36 Z" fill="#c82333" stroke="#9e2a2b" stroke-width="1.5"/><circle cx="53" cy="17" r="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/><rect x="7" y="33" width="45" height="11" rx="5.5" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/></svg>';
+                } else if (cfg.preset === 'new_year') {
+                    badge.innerHTML = '<svg viewBox="0 0 40 40" fill="none"><polygon points="20,2 25,14 38,15 28,23 31,36 20,29 9,36 12,23 2,15 15,14" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/></svg>';
+                } else {
+                    badge.innerHTML = '<svg viewBox="0 0 40 40" fill="none"><path d="M20 35 C20 35 5 24 5 13.5 C5 8.5 9 5 13.5 5 C16.5 5 19 6.8 20 9.2 C21 6.8 23.5 5 26.5 5 C31 5 35 8.5 35 13.5 C35 24 20 35 20 35 Z" fill="' + cfg.colors.primary + '"/></svg>';
+                }
                 logoLink.appendChild(badge);
             }
 
             var headerEl = document.querySelector(cfg.selectors.header);
-            if (headerEl && !headerEl.querySelector('.sc-header-corner')) {
-                var hPos = window.getComputedStyle(headerEl).position;
-                if (hPos === 'static') headerEl.style.position = 'relative';
-                var corner = document.createElement('div');
-                corner.className = 'sc-header-corner';
-                corner.setAttribute('aria-hidden', 'true');
-                corner.innerHTML = cfg.preset === 'christmas'
-                    ? '<svg viewBox="0 0 64 36" fill="none"><path d="M30 18 Q18 6 4 14 Q12 22 6 28 Q20 26 30 18 Z" fill="#15803d" stroke="#166534" stroke-width="1.2"/><path d="M34 18 Q46 6 60 14 Q52 22 58 28 Q44 26 34 18 Z" fill="#16a34a" stroke="#15803d" stroke-width="1.2"/><circle cx="28" cy="18" r="4.5" fill="#c82333"/><circle cx="36" cy="18" r="4.5" fill="#9e2a2b"/><circle cx="32" cy="13" r="4.5" fill="#c82333"/></svg>'
-                    : '';
-                if (corner.innerHTML) headerEl.appendChild(corner);
+            if (headerEl) {
+                var hStyle = window.getComputedStyle(headerEl);
+                if (hStyle.position === 'static') headerEl.style.position = 'relative';
+                if (hStyle.zIndex === 'auto' || parseInt(hStyle.zIndex, 10) < 999) headerEl.style.zIndex = '999';
+                if (!headerEl.querySelector('.sc-header-corner')) {
+                    var corner = document.createElement('div');
+                    corner.className = 'sc-header-corner';
+                    corner.setAttribute('aria-hidden', 'true');
+                    corner.innerHTML = cfg.preset === 'christmas'
+                        ? '<svg viewBox="0 0 64 36" fill="none"><path d="M30 18 Q18 6 4 14 Q12 22 6 28 Q20 26 30 18 Z" fill="#15803d" stroke="#166534" stroke-width="1.2"/><path d="M34 18 Q46 6 60 14 Q52 22 58 28 Q44 26 34 18 Z" fill="#16a34a" stroke="#15803d" stroke-width="1.2"/><circle cx="28" cy="18" r="4.5" fill="#c82333"/><circle cx="36" cy="18" r="4.5" fill="#9e2a2b"/><circle cx="32" cy="13" r="4.5" fill="#c82333"/></svg>'
+                        : '';
+                    if (corner.innerHTML) headerEl.appendChild(corner);
+                }
             }
         }
 
@@ -559,6 +590,15 @@
             ctx.translate(x, y);
             ctx.rotate(angle);
             ctx.globalAlpha = alpha;
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.58)';
+            ctx.lineWidth = 1.65;
+            for (var k = 0; k < 3; k++) {
+                ctx.beginPath();
+                ctx.moveTo(-r, 0);
+                ctx.lineTo(r, 0);
+                ctx.stroke();
+                ctx.rotate(Math.PI / 3);
+            }
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 1.25;
             for (var j = 0; j < 6; j++) {
@@ -625,9 +665,14 @@
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                     ctx.fillStyle = pType === 'sparkles' ? '#fbbf24' : 'rgba(255,255,255,' + p.opacity + ')';
-                    ctx.shadowColor = pType === 'sparkles' ? '#fbbf24' : 'rgba(148,163,184,0.45)';
-                    ctx.shadowBlur = pType === 'sparkles' ? 8 : 3;
+                    ctx.shadowColor = pType === 'sparkles' ? '#fbbf24' : 'rgba(100,116,139,0.55)';
+                    ctx.shadowBlur = pType === 'sparkles' ? 8 : 4;
                     ctx.fill();
+                    if (pType !== 'sparkles') {
+                        ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+                        ctx.lineWidth = 0.7;
+                        ctx.stroke();
+                    }
                     ctx.restore();
                 }
 
@@ -764,9 +809,45 @@
         });
     }
 
-    function dropGiftAndReveal(cx, cy) {
-        if (!giftWrap) { openOfferModalOnly(); return; }
+    function flySleighAway(cx, cy) {
+        if (!flyEl) return;
+        var vw = window.innerWidth, vh = window.innerHeight;
+        setTimeout(function() {
+            var exitStart = null;
+            function flyAway(ts) {
+                if (!exitStart) exitStart = ts;
+                var p = Math.min((ts - exitStart) / 2200, 1);
+                var easeIn = p * p * p;
+                var ex = cx - easeIn * (vw * 0.78 + 300);
+                var ey = cy - easeIn * (vh * 0.35 + 140) + Math.sin(p * Math.PI * 3) * 8;
+                var hw = flyEl.offsetWidth ? flyEl.offsetWidth / 2 : 210;
+                var hh = flyEl.offsetHeight ? flyEl.offsetHeight / 2 : 85;
+                flyEl.style.transform = 'translate3d(' + (ex - hw).toFixed(1) + 'px,' + (ey - hh).toFixed(1) + 'px,0) rotate(' + (-14 * p).toFixed(1) + 'deg)';
+                flyEl.style.opacity = p > 0.65 ? String(1 - (p - 0.65) / 0.35) : '1';
+                if (p < 0.85 && Math.random() > 0.45) {
+                    spawnSparkle(ex + 125, ey + 15);
+                }
+                if (p < 1) requestAnimationFrame(flyAway);
+                else { flyEl.style.display = 'none'; flyEl.style.opacity = '1'; }
+            }
+            requestAnimationFrame(flyAway);
+        }, 280);
+    }
+
+    function dropGiftAndReveal(cx, cy, showModal) {
         tossItems(cx, cy);
+        flySleighAway(cx, cy);
+
+        // If coupons/modal are off (or suppressed by frequency), finish cleanly with a confetti burst without dropping an interactive modal box
+        if (!showModal || !giftWrap) {
+            if (showModal) {
+                openOfferModalOnly();
+            } else {
+                setTimeout(spawnConfettiBurst, 220);
+            }
+            return;
+        }
+
         var vw = window.innerWidth, vh = window.innerHeight;
         var gx = cx + 60, gy = cy - 10;
         var gvx = (vw * 0.5 - gx) * 0.035, gvy = -3.2;
@@ -774,26 +855,6 @@
         var lbl = document.getElementById('sc-gift-label');
         giftWrap.style.opacity = '1';
         giftWrap.style.display = 'block';
-
-        if (flyEl) {
-            setTimeout(function() {
-                var exitStart = null;
-                function flyAway(ts) {
-                    if (!exitStart) exitStart = ts;
-                    var p = Math.min((ts - exitStart) / 2200, 1);
-                    var easeIn = p * p * p;
-                    var ex = cx - easeIn * (vw * 0.78 + 300);
-                    var ey = cy - easeIn * (vh * 0.35 + 140) + Math.sin(p * Math.PI * 3) * 8;
-                    var hw = flyEl.offsetWidth ? flyEl.offsetWidth / 2 : 210;
-                    var hh = flyEl.offsetHeight ? flyEl.offsetHeight / 2 : 85;
-                    flyEl.style.transform = 'translate3d(' + (ex - hw).toFixed(1) + 'px,' + (ey - hh).toFixed(1) + 'px,0) rotate(' + (-14 * p).toFixed(1) + 'deg)';
-                    flyEl.style.opacity = p > 0.65 ? String(1 - (p - 0.65) / 0.35) : '1';
-                    if (p < 1) requestAnimationFrame(flyAway);
-                    else { flyEl.style.display = 'none'; flyEl.style.opacity = '1'; }
-                }
-                requestAnimationFrame(flyAway);
-            }, 280);
-        }
 
         function stepGift() {
             gvy += 0.58; gx += gvx; gy += gvy;
@@ -832,18 +893,10 @@
         requestAnimationFrame(stepGift);
     }
 
-    function startSequence() {
-        if (!shouldPlayPopupSequence()) return;
-        if (prefersReducedMotion || !flyEl || !cfg.effects.flyover) {
-            if (cfg.effects.modal) openOfferModalOnly();
-            return;
-        }
-
+    function runFlyover(showModal) {
         var vw = window.innerWidth, vh = window.innerHeight;
         flyEl.style.opacity = '1';
         flyEl.style.display = 'block';
-        var hw = flyEl.offsetWidth ? flyEl.offsetWidth / 2 : 310;
-        var hh = flyEl.offsetHeight ? flyEl.offsetHeight / 2 : 125;
 
         var pts = [
             { x: vw + 280,  y: vh * 0.08 },
@@ -888,6 +941,9 @@
             var gallopY = Math.sin(elapsed * 0.011) * 7 * gallopAmp;
             var gallopTilt = Math.cos(elapsed * 0.011) * 2.4 * gallopAmp;
 
+            var hw = flyEl.offsetWidth ? flyEl.offsetWidth / 2 : 310;
+            var hh = flyEl.offsetHeight ? flyEl.offsetHeight / 2 : 125;
+
             flyEl.style.transform =
                 'translate3d(' + (x - hw).toFixed(1) + 'px,' + (y - hh + gallopY).toFixed(1) + 'px,0) ' +
                 'perspective(950px) rotateY(' + currentTurnDeg.toFixed(1) + 'deg) rotate(' + (currentPitchDeg + gallopTilt).toFixed(1) + 'deg)';
@@ -898,9 +954,47 @@
             }
 
             if (progress < 1) requestAnimationFrame(animate);
-            else dropGiftAndReveal(x, y);
+            else dropGiftAndReveal(x, y, showModal);
         }
         requestAnimationFrame(animate);
+    }
+
+    function startSequence() {
+        var showModal = shouldShowOfferModal();
+
+        if (prefersReducedMotion || !flyEl || !cfg.effects.flyover) {
+            if (showModal) openOfferModalOnly();
+            return;
+        }
+
+        var flyImg = flyEl.querySelector('img');
+        if (!flyImg || flyImg.complete) {
+            if (flyImg && flyImg.naturalWidth === 0) {
+                if (showModal) openOfferModalOnly();
+                return;
+            }
+            runFlyover(showModal);
+            return;
+        }
+
+        var started = false;
+        function launch() {
+            if (started) return;
+            started = true;
+            if (flyImg.naturalWidth === 0) {
+                if (showModal) openOfferModalOnly();
+                return;
+            }
+            runFlyover(showModal);
+        }
+        flyImg.addEventListener('load', launch, { once: true });
+        flyImg.addEventListener('error', launch, { once: true });
+        setTimeout(function() {
+            if (!started) {
+                started = true;
+                runFlyover(showModal);
+            }
+        }, 2000);
     }
 
     if (closeBtn) closeBtn.addEventListener('click', closeOffer);
@@ -919,9 +1013,13 @@
     }
 
     function boot() {
-        setTimeout(startSequence, cfg.delay_ms || 950);
+        setTimeout(startSequence, cfg.delay_ms !== undefined ? cfg.delay_ms : 950);
     }
-    if (document.readyState === 'complete') boot();
-    else window.addEventListener('load', boot);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+        document.addEventListener('livewire:navigated', boot);
+    } else {
+        boot();
+    }
 })();
 </script>

@@ -115,6 +115,12 @@
                                     <td class="font-size-12">
                                         <div>Views: <strong>{{ number_format($campaign->impressions_count) }}</strong></div>
                                         <div>Clicks: <strong>{{ number_format($campaign->clicks_count) }}</strong></div>
+                                        @php
+                                            $ctr = $campaign->impressions_count > 0
+                                                ? round(($campaign->clicks_count / $campaign->impressions_count) * 100, 1)
+                                                : 0;
+                                        @endphp
+                                        <div class="text-muted small">CTR: <strong>{{ $ctr }}%</strong></div>
                                     </td>
                                     <td>
                                         <span class="badge {{ $campaign->statusBadgeClass() }}">

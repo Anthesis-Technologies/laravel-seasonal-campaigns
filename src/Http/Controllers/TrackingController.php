@@ -14,7 +14,15 @@ class TrackingController extends Controller
         $event = $request->input('event');
 
         if ($event === 'impression') {
-            $campaign->increment('impressions_count');
+            if ($request->hasSession()) {
+                $impressed = $request->session()->get('sc_impressed', []);
+                if (! in_array($campaign->id, $impressed, true)) {
+                    $campaign->increment('impressions_count');
+                    $request->session()->push('sc_impressed', $campaign->id);
+                }
+            } else {
+                $campaign->increment('impressions_count');
+            }
         } elseif ($event === 'click') {
             $campaign->increment('clicks_count');
         } else {

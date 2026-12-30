@@ -3,7 +3,7 @@
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/anthesis/laravel-seasonal-campaigns.svg?style=flat-square)](https://packagist.org/packages/anthesis/laravel-seasonal-campaigns)
 [![Total Downloads](https://img.shields.io/packagist/dt/anthesis/laravel-seasonal-campaigns.svg?style=flat-square)](https://packagist.org/packages/anthesis/laravel-seasonal-campaigns)
 [![PHP Version](https://img.shields.io/badge/PHP-%5E8.2-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
-[![Laravel](https://img.shields.io/badge/Laravel-10%20%7C%2011%20%7C%2012-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
+[![Laravel](https://img.shields.io/badge/Laravel-10%20%7C%2011%20%7C%2012%20%7C%2013-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/Anthesis-Technologies/laravel-seasonal-campaigns?style=social)](https://github.com/Anthesis-Technologies/laravel-seasonal-campaigns)
 
@@ -31,7 +31,7 @@ A reusable, Composer-installable Laravel package to manage **animated seasonal t
 ## Requirements
 
 - PHP `^8.2`
-- Laravel `10.x`, `11.x`, or `12.x`
+- Laravel `10.x`, `11.x`, `12.x`, or `13.x`
 - Bootstrap 5-compatible admin layout (for the default admin views, or publish views to customize)
 
 ---
@@ -67,6 +67,16 @@ composer require anthesis/laravel-seasonal-campaigns:^1.0
 
 ## Setup Guide
 
+### Quick Install (Recommended)
+
+```bash
+php artisan seasonal-campaigns:install --seed
+```
+
+This publishes the config and assets, runs migrations, and optionally seeds the default Christmas campaign.
+
+### Manual Setup
+
 ### 1. Run Database Migrations
 
 ```bash
@@ -93,9 +103,11 @@ php artisan storage:link
 php artisan vendor:publish --tag=seasonal-campaigns-views
 ```
 
-### 3. Add the Widget Directive to Your Frontend Layout
+### 3. Widget Integration (Auto-Injected by Default)
 
-Open your main frontend layout (for example `resources/views/layouts/frontend.blade.php` or `app.blade.php`) and add `@seasonalCampaign` once right before `</body>`:
+By default, `auto_inject` is enabled in `config/seasonal-campaigns.php`, so the widget is automatically injected before `</body>` on frontend HTML responses.
+
+If you prefer manual placement (or set `'auto_inject' => false`), add `@seasonalCampaign` once right before `</body>` in your main frontend layout:
 
 ```blade
     @seasonalCampaign
